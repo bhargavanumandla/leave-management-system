@@ -14,3 +14,34 @@
  *= require_self
  */
 
+.navbar-user-link {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-user-avatar {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  margin: 0 !important;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.navbar-user-avatar-placeholder {
+  background-color: #337ab7;
+  color: #fff;
+  line-height: 32px;
+  text-align: center;
+}
+
+.profile-avatar-preview {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 8px 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+

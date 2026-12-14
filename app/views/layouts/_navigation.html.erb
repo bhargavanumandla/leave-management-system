@@ -14,6 +14,22 @@
       <ul class="nav navbar-nav">
         <%= render 'layouts/nav_links_for_auth' %>
       </ul>
+      <% if user_signed_in? %>
+        <% display_name = current_user.name.presence || current_user.email %>
+        <ul class="nav navbar-nav navbar-right">
+          <li>
+            <%= link_to edit_user_registration_path, class: 'navbar-user-link' do %>
+              <% if current_user.avatar.attached? %>
+                <%= image_tag current_user.avatar, class: 'navbar-user-avatar', alt: "#{display_name}'s profile photo" %>
+              <% else %>
+                <span class="navbar-user-avatar navbar-user-avatar-placeholder" aria-hidden="true"><%= display_name.first.upcase %></span>
+              <% end %>
+              <span><%= display_name %></span>
+            <% end %>
+          </li>
+          <li><%= link_to 'Sign out', destroy_user_session_path, method: :delete %></li>
+        </ul>
+      <% end %>
     </div>
   </div>
 </nav>

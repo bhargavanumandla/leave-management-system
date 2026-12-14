@@ -3,6 +3,7 @@
 /.config
 /coverage/
 /log/*.log
+/storage/
 /InstalledFiles
 /pkg/
 /spec/reports/

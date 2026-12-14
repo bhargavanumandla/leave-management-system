@@ -21,6 +21,7 @@ module Sample
     end
     config.action_controller.permit_all_parameters = true
 
+    config.active_storage.service = :local
     config.active_job.queue_adapter = :sidekiq
 
     # Settings in config/environments/* take precedence over those specified here.

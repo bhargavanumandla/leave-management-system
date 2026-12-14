@@ -1,0 +1,26 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  host: <%= ENV.fetch("DB_HOST", "localhost") %>
+  database: <%= ENV.fetch("DB_NAME", "lms_development") %>
+  username: <%= ENV.fetch("DB_USERNAME", "lms_dev") %>
+  password: <%= ENV.fetch("DB_PASSWORD", "local-dev-password") %>
+  port: <%= ENV.fetch("DB_PORT", 5432) %>
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+  database: lms_test
+  timeout: 10000
+  pool: 10
+
+staging:
+  pool: 30
+
+production:
+  <<: *default
+  pool: 100
+

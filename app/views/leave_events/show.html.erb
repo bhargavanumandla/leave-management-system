@@ -1,0 +1,19 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Name:</strong>
+  <%= @leave_event.name %>
+</p>
+
+<p>
+  <strong>Description:</strong>
+  <%= @leave_event.description %>
+</p>
+
+<p>
+  <strong>Leave type:</strong>
+  <%= @leave_event.leave_type %>
+</p>
+
+<%= link_to 'Edit', edit_leave_event_path(@leave_event) %> |
+<%= link_to 'Back', leave_events_path %>

@@ -1,0 +1,32 @@
+<%= form_with(model: leave_event, local: true) do |form| %>
+  <% if leave_event.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(leave_event.errors.count, "error") %> prohibited this leave_event from being saved:</h2>
+
+      <ul>
+        <% leave_event.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div class="field">
+    <%= form.label :description %>
+    <%= form.text_field :description %>
+  </div>
+
+  <div class="field">
+    <%= form.label :leave_type %>
+    <%= form.text_field :leave_type %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+<% end %>

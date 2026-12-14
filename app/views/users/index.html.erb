@@ -1,0 +1,24 @@
+<h1>Number of Employees : <%= @users.size %></h1>
+<br />
+<table class="table ">
+  <tr>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Email</th>
+    <th>Created At</th>
+  </tr>
+
+  <% if @users.present? %>
+    <% @users.each do |user| %>
+      <tr>
+        <td><%= user.name %></td>
+        <td><%= user.age %></td>
+        <td><%= user.email %></td>
+        <td><%= user.created_at.to_date %></td>
+
+      </tr>
+    <% end %>
+  <% else %>
+    <p>There are no users to List.</p>
+  <% end %>
+</table>

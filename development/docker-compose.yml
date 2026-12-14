@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:13-alpine
+    environment:
+      POSTGRES_USER: lms_dev
+      POSTGRES_PASSWORD: local-dev-password
+      POSTGRES_DB: lms_development
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lms_dev -d lms_development"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - db:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+  redis_db:
+    image: redis:7-alpine
+    volumes:
+      - redis:/data
+  web:
+    build: ../
+    command: bundle exec rails s -p 3000 -e development -b '0.0.0.0'
+    environment:
+      DB_USERNAME: lms_dev
+      DB_PASSWORD: local-dev-password
+      DB_NAME: lms_development
+      DB_PORT: 5432
+      DB_HOST: db
+      RAILS_ENV: development
+      RAILS_MAX_THREADS: 5
+      REDIS_URL: redis://redis_db:6379/1
+    volumes:
+      - ../:/rails-app
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis_db:
+        condition: service_started
+volumes:
+  db:
+  redis:
